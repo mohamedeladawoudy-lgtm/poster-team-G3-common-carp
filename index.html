@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>poster team G3(common carp)</title>
+<style>
+*{box-sizing:border-box}
+html{height:100%}html,body{margin:0}body{min-height:100%}
+body{background:radial-gradient(ellipse at center,#12244a 0%,#050b18 80%) fixed #050b18;font-family:Georgia,"Segoe UI",Tahoma,sans-serif;overflow-x:hidden;overflow-y:auto}
+/* البوستر بحجم الشاشة بالكامل مع الحفاظ على النسبة */
+.st{position:relative;line-height:0;width:min(100vw,calc(100vh*1.5));width:min(100vw,calc(100dvh*1.5));aspect-ratio:3/2;max-height:100vh;max-height:100dvh}
+.st img{width:100%;height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
+.h{position:absolute;width:6.4%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;background:transparent;cursor:pointer;padding:0;transition:box-shadow .15s}
+.h:hover,.h:focus-visible{box-shadow:0 0 0 .25vmin #fff,0 0 0 .6vmin #c9a227;outline:none}
+.h:active{transform:translate(-50%,-50%) scale(.94)}
+#fs{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));z-index:5;background:rgba(13,23,48,.75);color:#f3ecd2;border:1.5px solid #c9a227;border-radius:999px;padding:7px 14px;font:700 14px Georgia,"Segoe UI",sans-serif;cursor:pointer;opacity:.75}
+#fs:hover{opacity:1;background:#c9a227;color:#12244a}
+body.fsok #fs{display:none}
+/* عارض الاسلايد */
+#v{position:fixed;inset:0;background:#000;z-index:99;overflow:hidden}
+#v[hidden]{display:none}
+#v .vi{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#v img{width:100%;height:100%;object-fit:contain;display:block}
+.nb{position:absolute;z-index:2;display:flex;align-items:center;gap:6px;background:rgba(13,23,48,.82);color:#f3ecd2;border:1.5px solid #c9a227;border-radius:999px;font:700 16px Georgia,"Segoe UI",Tahoma,sans-serif;cursor:pointer;}
+.nb:hover,.nb:focus-visible{background:#c9a227;color:#12244a;outline:none}
+.nb svg{width:20px;height:20px}
+#bk{top:calc(6px + env(safe-area-inset-top,0px));left:calc(6px + env(safe-area-inset-left,0px));padding:3px 10px 3px 6px;font-size:12px;gap:3px;direction:ltr;opacity:.6}#bk:hover,#bk:focus-visible{opacity:1}#bk svg{width:14px;height:14px}
+.ar{top:50%;transform:translateY(-50%);width:36px;height:36px;justify-content:center;padding:0;opacity:.45}
+.ar:hover{opacity:1}
+#pv{left:calc(6px + env(safe-area-inset-left,0px))}
+#nx{right:calc(6px + env(safe-area-inset-right,0px))}
+#ct{position:absolute;z-index:2;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);color:#f3ecd2;background:rgba(13,23,48,.7);border-radius:999px;padding:4px 14px;font:700 14px Georgia,sans-serif;direction:ltr}
+#v .nb,#v #ct{transition:opacity .35s}
+#v.idle .nb,#v.idle #ct{opacity:0;pointer-events:none}
+#v.idle{cursor:none}
+@media (orientation:portrait){
+#v .vi{inset:auto;top:0;left:0;width:100vh;width:100dvh;height:100vw;height:100dvw;transform-origin:top left;transform:translateX(100vw) rotate(90deg);transform:translateX(100dvw) rotate(90deg)}
+}
+#bg,#vb{display:none}
+.st{position:relative;z-index:1}
+#v .vi{z-index:1}
+.st img{image-rendering:auto}
+/* البوستر بعرض الشاشة بالكامل */
+.st{width:100vw;max-height:none;aspect-ratio:3/2;margin:0 auto}
+.st img{object-fit:fill}
+#pw .pi{width:100%}
+/* موبايل بالطول: البوستر بيتلف زي الاسلايدات ويملى عرض الشاشة */
+@media (orientation:portrait){
+body{overflow:hidden}
+#pw{position:fixed;inset:0;z-index:1;overflow:hidden}
+#pw .pi{position:absolute;top:0;left:0;width:100vh;width:100dvh;height:100vw;height:100dvw;transform-origin:top left;transform:translateX(100vw) rotate(90deg);transform:translateX(100dvw) rotate(90deg);display:flex;align-items:center;justify-content:center}
+.st{width:min(100vh,150vw);width:min(100dvh,150dvw);flex:none;margin:0}
+}
+</style></head><body>
+<div id="bg"></div><div id="pw"><div class="pi"><div class="st" id="s"><img alt="Feeding of Common Carp poster" src="images/poster.jpg"></div></div></div>
+<button id="fs" aria-label="ملء الشاشة">⛶ ملء الشاشة</button>
+<div id="v" hidden><div id="vb"></div><div class="vi">
+<button class="nb" id="bk" aria-label="رجوع للبوستر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>رجوع</button>
+<button class="nb ar" id="pv" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+<button class="nb ar" id="nx" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<img id="im" alt="">
+<div id="ct"></div>
+</div></div>
+<script>
+const N=["Mouth Type", "Feeding Type", "Food Source", "Pellets & Application", "Unsuitable Feeding Method", "Feeding Schedule", "Key Advantages", "Feeding & Water Quality"],POS=[[4.4, 28.1], [74.3, 28.5], [74.4, 42.9], [74.3, 58.5], [54.7, 73.4], [23.1, 73.4], [4.4, 58.5], [4.4, 42.8]],S=["images/slide01.jpg", "images/slide02.jpg", "images/slide03.jpg", "images/slide04.jpg", "images/slide05.jpg", "images/slide06.jpg", "images/slide07.jpg", "images/slide08.jpg"];
+const BU=[];
+function U(i){if(BU[i])return BU[i];const d=S[i];if(!d.startsWith('data:')){BU[i]=d;return d}try{const b=atob(d.slice(d.indexOf(',')+1)),a=new Uint8Array(b.length);for(let k=0;k<b.length;k++)a[k]=b.charCodeAt(k);BU[i]=URL.createObjectURL(new Blob([a],{type:'image/jpeg'}))}catch(_){BU[i]=d}return BU[i]}
+function pre(i){i=(i+S.length)%S.length;const p=new Image();p.decoding='async';p.src=U(i);p.decode&&p.decode().catch(()=>{})}
+const st=document.getElementById('s'),V=document.getElementById('v'),im=document.getElementById('im'),ct=document.getElementById('ct');
+let cur=0,btns=[];
+POS.forEach((p,i)=>{const b=document.createElement('button');b.className='h';
+b.setAttribute('aria-label',(i+1)+'. '+N[i]);b.style.left=p[0]+'%';b.style.top=p[1]+'%';
+b.onclick=()=>openV(i);st.appendChild(b);btns.push(b)});
+function render(){im.decoding='async';im.src=U(cur);setTimeout(()=>{pre(cur+1);pre(cur-1)},60);im.alt='0'+(cur+1)+' - '+N[cur];ct.textContent=(cur+1)+' / '+S.length}
+function ensureFS(){const e=document.documentElement;
+try{if(!document.fullscreenElement&&e.requestFullscreen){const r=e.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}}catch(_){}}
+function openV(i){cur=i;render();V.hidden=false;
+ensureFS();
+try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(_){}
+try{history.pushState({v:1},'')}catch(_){}
+document.getElementById('bk').focus({preventScroll:true});wake()}
+function closeV(fromPop){if(V.hidden)return;V.hidden=true;clearTimeout(idleT);V.classList.remove('idle');
+/* مفيش خروج من ملء الشاشة هنا - بنفضل فيه */
+ensureFS();
+if(fromPop!==true){try{if(history.state&&history.state.v)history.back()}catch(_){}}
+btns[cur].focus({preventScroll:true})}
+window.addEventListener('popstate',()=>closeV(true));
+function go(d){cur=(cur+d+S.length)%S.length;render()}
+document.getElementById('bk').onclick=()=>closeV();
+document.getElementById('pv').onclick=()=>{ensureFS();go(-1)};
+document.getElementById('nx').onclick=()=>{ensureFS();go(1)};
+document.addEventListener('keydown',e=>{if(V.hidden)return;
+if(e.key==='Backspace')closeV();
+else if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')go(1);
+else if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1)});
+document.getElementById('fs').onclick=()=>{try{document.documentElement.requestFullscreen()}catch(_){}};
+document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('fsok',!!document.fullscreenElement)});
+let idleT;
+function wake(){V.classList.remove('idle');clearTimeout(idleT);if(!V.hidden)idleT=setTimeout(()=>V.classList.add('idle'),2000)}
+['mousemove','mousedown','touchstart','keydown','pointerdown'].forEach(ev=>document.addEventListener(ev,wake,{passive:true}));
+</script></body></html>
